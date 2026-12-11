@@ -78,7 +78,7 @@
   "devDependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
     "js-yaml": "^4.1.0",
-    "mermaid": "11.6.0"
+    "mermaid": "11.17.2"
   },
   "peerDependencies": {
     "@playwright/mcp": ">=0.0.40",

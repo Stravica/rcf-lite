@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Vendor mermaid.min.js into src/view/vendored/.
 //
-// PINNED VERSION: 11.6.0 (matches the mermaid devDependency in package.json).
+// PINNED VERSION: 11.17.2 (matches the mermaid devDependency in package.json).
 // Bumping mermaid is a deliberate, two-step change:
 //   1) bump the devDependency in package.json
 //   2) re-run this script (pnpm run vendor) and commit the new mermaid.min.js
