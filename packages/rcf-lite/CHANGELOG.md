@@ -6,6 +6,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.43.1] - 2026-12-11
+
+0.43.1 updates dependencies for published security advisories and changes no behaviour. The ajv dependency now resolves fast-uri 3.1.9, and the development dependencies move: `@modelcontextprotocol/sdk` to 1.32.2 and `mermaid` to 11.17.2, whose `mermaid.min.js` the live tree viewer serves. No flag, verb, output, record or managed block changes. breaking: false; minAgentAction: null.
+
+### Security
+
+- **fast-uri 3.1.9.** The lockfile resolves fast-uri, which ajv uses at runtime, to 3.1.9 (from 3.1.5), inside ajv's own range. A fresh install of rcf-lite already resolves it.
+- **`@modelcontextprotocol/sdk` 1.32.2 (development only).** From 1.30.0, with cross-spawn 7.1.2, proxy-addr 2.0.8, body-parser 2.4.0 and zod 4.6.7 among its dependencies.
+- **`mermaid` 11.17.2 (development only, and the viewer's bundled copy).** From 11.6.0. The vendored `src/view/vendored/mermaid.min.js` is mermaid's own prebuilt bundle, copied unchanged by `pnpm run vendor`.
+- **Test fixture lockfiles.** The cf-edge, cf-platform and infra-s3-and-queue fixtures resolve wrangler 4.172.1, which brings sharp 0.35.5, undici 7.30.2 and ws 8.23.1.
+
+### For consumers (upgrading)
+
+Upgrading from 0.43.0:
+- Nothing to do beyond the install. The managed agent-instructions block and its hash are unchanged, so `rcf doctor` reports a clean hash without an `rcf init` rerun; no chain file needs migration, and the @stravica-ai/rcf-schemas 0.10.0 pin is unchanged.
+
 ## [0.43.0] - 2026-11-24
 
 0.43.0 changes the words of one of the twelve rules the tool ships, and is breaking (pre-1.0, breaking is minor) because the managed block changes. Rule 2 of the twelve rules now reads, in the managed block `rcf init` writes, in the harness template and in `rcf guidance build-cycle`: "2. Criteria for what must be proven. A criterion is written for anything the project needs provably tested. Everything else the product needs is the builder's hygiene tests, and a hygiene test is never bound to a criterion." The tool no longer says that criteria are only for promises to a buyer. A project that wants that stricter rule keeps it in its own instructions, outside the managed markers. The managed block's hash changes, so projects on 0.41 or later see `rcf doctor` exit 3 until `rcf doctor --fix` (or `rcf init`) writes the new block. Only the text between the markers changes.

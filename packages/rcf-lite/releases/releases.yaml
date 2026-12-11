@@ -40,8 +40,18 @@
 # `npm install rcf-lite`.
 
 feedVersion: 1
-latest: "0.43.0"
+latest: "0.43.1"
 releases:
+  - version: "0.43.1"
+    date: "2026-12-11"
+    breaking: false
+    headlines:
+      - "rcf-lite 0.43.1 updates dependencies for published security advisories and changes no behaviour: fast-uri, which ajv uses at runtime, resolves to 3.1.9."
+      - "The development dependencies move to @modelcontextprotocol/sdk 1.32.2 and mermaid 11.17.2, whose bundled copy the live tree viewer serves, and three test fixture lockfiles are refreshed."
+      - "No rcf init rerun or chain migration is needed: the managed agent-instructions block is unchanged since 0.43.0 and the @stravica-ai/rcf-schemas 0.10.0 pin is unchanged."
+    minAgentAction: null
+    notesUrl: "https://stravica.ai/docs/rcf/changelog/"
+
   - version: "0.43.0"
     date: "2026-11-24"
     breaking: true
